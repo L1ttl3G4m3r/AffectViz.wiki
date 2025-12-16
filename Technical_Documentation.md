@@ -21,6 +21,8 @@ Key features include:
 - Persistent layouts across sessions
 - Animated transitions during layout changes
 
+<img height="200" alt="AffectViz1" src="https://github.com/user-attachments/assets/f42c29b2-525a-47d0-934c-cc57ee53dbcd" />
+
 ---
 
 ### Architecture Flow
