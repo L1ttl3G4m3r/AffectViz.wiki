@@ -14,7 +14,7 @@ The system supports animated layout transitions, persistent dashboards, and secu
 
 GridStack is used to provide a dynamic, drag-and-drop dashboard experience with support for resizing, layout persistence, and responsive behavior.
 
-Key features include:
+**Key features:**
 
 - User-customizable dashboards
 - Runtime widget management
@@ -107,27 +107,32 @@ const savedLayout = JSON.parse(
 grid.load(savedLayout);
 ```
 
----
-
-### Recommended Practices
-
-- Debounce save operations to avoid excessive writes.
-- Keep widgets lightweight and lazy-load heavy visualizations.
-- Persist layouts on the backend for multi-device consistency.
+<img height="200" alt="AffectViz2" src="https://github.com/user-attachments/assets/40b63ab1-225b-4f39-b4c1-5a50580fb9ca" />
 
 ---
 
-## Polar Sensor API Integration
+### GridStack Best Practices
+
+- Debounce layout save operations
+- Keep widgets lightweight
+- Lazy-load heavy visuals
+- Persist layouts server-side for multi-device support
+
+---
+
+## Polar AccessLink API Integration
 
 ### Overview
 
-The Polar Sensor API provides access to physiological sensor data such as heart rate and motion data. Authentication is performed using OAuth 2.0.
+The Polar AccessLink API provides access to physiological data such as heart rate, activity, sleep, and personal profile data. All requests are authenticated using **OAuth 2.0 Authorization Code Flow.**
+
+Data is collected via the **Polar Flow app** and accessed securely by the client application.
 
 ---
 
-## OAuth 2.0 Authorization Flow
+## Authentication & Authorization
 
-### Sequence Diagram
+### OAuth 2.0 Authorization Flow
 
 ```mermaid
 sequenceDiagram
@@ -149,7 +154,7 @@ sequenceDiagram
 
 ### Application Registration
 
-Register the application in the Polar Developer Portal and obtain the following credentials:
+Register the application in the **Polar Developer Portal** and obtain:
 
 - CLient ID
 - Client Secret
@@ -163,7 +168,7 @@ Register the application in the Polar Developer Portal and obtain the following 
 GET https://flow.polar.com/oauth2/authorization
 ```
 
-### Query Parameters
+#### Query Parameters
 
 | Parameter     | Description                 |
 |--------------|-----------------------------|
@@ -173,7 +178,7 @@ GET https://flow.polar.com/oauth2/authorization
 | scope        | accesslink.read_all         |
 | state        | CSRF protection token       |
 
-example request:
+#### example request:
 
 ```text
 https://flow.polar.com/oauth2/authorization?
@@ -192,14 +197,14 @@ state=randomStateValue
 POST https://polarremote.com/v2/oauth2/token
 ```
 
-Headers:
+#### Headers:
 
 ```http
 Content-Type: application/x-www-form-urlencoded
 Authorization: Basic base64(client_id:client_secret)
 ```
 
-Body:
+#### Body:
 
 ```http
 grant_type=authorization_code
@@ -207,7 +212,7 @@ code=AUTHORIZATION_CODE
 redirect_uri=https://example.com/callback
 ```
 
-Response:
+#### Response:
 
 ```json
 {
@@ -218,47 +223,140 @@ Response:
 }
 ```
 
+<img height="200" alt="AffectViz3" src="https://github.com/user-attachments/assets/47052d1a-0206-4504-9efc-1bd191318437" />
+
 ---
 
-## Accessing Sensor Data
 
-### Heart Rate Endpoint
+## Personal Data implementation
+
+### Overview
+
+Personal profile data provides user context for interpreting heart rate, activity, and sleep metrics.
+
+#### Endpoint
 
 ```http
-GET https://www.polaraccesslink.com/v3/users/{user-id}/heart-rate
-```
-
-```http
+GET https://www.polaraccesslink.com/v3/users/{user-id}/profile
 Authorization: Bearer ACCESS_TOKEN
 ```
 
----
-
-### Sample Response
+#### Sample response
 
 ```json
 {
-  "samples": [
+  "user_id": "123456",
+  "first_name": "John",
+  "last_name": "Doe",
+  "gender": "male",
+  "birth_date": "1990-01-01",
+  "height": 180,
+  "weight": 75
+}
+```
+
+#### Implementation notes
+
+- Store personal data securely in the backend.
+- Use this data to calculate metrics such as calories burned or VO2 max.
+- Update cached data periodically to reflect changes in user profile.
+
+---
+
+## Sleep and Activity Data Implementation
+
+### Overview
+
+Polar provides detailed sleep and activity data via the AccessLink API. These can be visualized or analyzed in your dashboard for insights.
+
+### Sleep data
+
+#### Endpoint
+
+```http
+GET https://www.polaraccesslink.com/v3/users/{user-id}/sleep
+Authorization: Bearer ACCESS_TOKEN
+```
+
+#### Sample response
+
+```json
+{
+  "sleep": [
     {
-      "timestamp": "2024-01-01T12:00:00Z",
-      "hr": 72
-    },
-    {
-      "timestamp": "2024-01-01T12:00:01Z",
-      "hr": 73
+      "date": "2024-01-01",
+      "start_time": "2024-01-01T22:30:00Z",
+      "end_time": "2024-01-02T06:30:00Z",
+      "duration": 28800,
+      "stages": {
+        "light": 18000,
+        "deep": 7200,
+        "rem": 3600,
+        "awake": 7200
+      }
     }
   ]
 }
 ```
 
+#### Implementation notes
+
+- Map sleep stages to visual widgets (charts, bars).
+- Aggregate sleep quality over a week or month for trends.
+- Handle missing or incomplete data gracefully.
+
+### Activity data
+
+#### Endpoint
+
+```h
+GET https://www.polaraccesslink.com/v3/users/{user-id}/activity
+Authorization: Bearer ACCESS_TOKEN
+```
+
+#### Sample response
+
+```json
+{
+  "activities": [
+    {
+      "date": "2024-01-01",
+      "start_time": "2024-01-01T07:00:00Z",
+      "duration": 3600,
+      "calories": 500,
+      "steps": 6000,
+      "distance": 5.2
+    }
+  ]
+}
+```
+
+#### Implementation notes
+
+- Visualize steps, calories, and activity duration in dashboard widgets.
+- Provide weekly/monthly summaries.
+- Allow filtering by activity type or intensity.
+
+<img height="200" alt="AffectViz4" src="https://github.com/user-attachments/assets/f1e492c8-b88e-4bde-85a5-4b08d4ce130c" />
+
+---
+
+### Data Integration Best Practices
+
+- Store tokens securely and encrypted
+- Implement automatic token refresh
+- Validate all API responses
+- Handle missing or partial data gracefully
+- Ensure GDPR and health-data compliance
+
 ---
 
 ### Security Guidelines
 
-- Never expose the client secret in frontend code
-- Validate the OAuth state parameter
+- Never expose client secrets in frontend code
+- Validate OAuth **state** parameter
 - Encrypt tokens at rest
-- Refresh access tokens before expiration
+- Rotate and refresh tokens before expiration
 
 ---
 
