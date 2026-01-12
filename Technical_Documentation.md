@@ -341,6 +341,181 @@ Authorization: Bearer ACCESS_TOKEN
 
 ---
 
+## Visual & Intergation Design Evolution
+
+This section documents the progressive development of the AffectViz user interface, from early data integration decisions to the final coral-based visualization system.
+
+The goal throughout this process was to ensure that **physiological data remains accurate, interpretable and visually meaningful,** while respecting technical constraints of web platforms.
+
+---
+
+### Nightly Recharge & Sleep Data Integration
+
+Before any visual design work began, the system focused on **correctly integrating Polar's Nightly Recharge and sleep datasets,** as these form the foundation for recovery-based insights.
+
+Nightly Recharge combines:
+
+- Sleep Score
+- Autonomic Nervous System recovery
+- Heart rate variability
+
+These metrics are consumed server-side and normalized for later use in visual metaphors such as coral growth.
+
+<img height="200" alt="AffectViz5" src="https://github.com/user-attachments/assets/a182c595-ef6b-476c-81ff-8b722872fb09" />
+
+#### Key considerations
+
+- Nightly Recharge is **not averaged visually**
+- Raw values are preserved and mapped
+- Missing data never produces misleading "partial recovery" visuals
+
+This principle later informed the **non-decaying coral growth model** used throughout the dashboard.
+
+---
+
+### Login Page & IOS Web App Constraints
+
+During login page development, a platform-specific issue was encountered on **iOS Progressive Web Apps (PWAs).**
+
+While the browser search bar background could be removed successfully, the top **system UI bar remained visible** due to WebKit limitations in standalone web apps.
+
+Rather than forcing unreliable workarounds, this behavior was intentionally preserved to ensure stability and consistency.
+
+<img height="200" alt="AffectViz6" src="https://github.com/user-attachments/assets/59ff3ba5-a87c-4810-b8c8-b883e05f87a0" />
+<img height="200" alt="AffectViz7" src="https://github.com/user-attachments/assets/b53147d6-62c9-4c9a-aad3-08a4e0bdb5f4" />
+
+#### CSS handling example
+
+```css
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+
+.login-container {
+  min-height: calc(
+    100vh
+    - env(safe-area-inset-top)
+    - env(safe-area-inset-bottom)
+  );
+}
+```
+
+#### Design decision
+
+- Acceot platform UI constraints
+- Avoid brittle hacks
+- Prioritize predictable rendering across devices
+
+---
+
+### Homepage Background & Water Animation
+
+The homepage introduces an immersive underwater environment designed to support long-term engagement without overwhelming the user.
+
+A **procedural water animation** was implemented using an HTML canvas, creating subtle motion without relying on heavy assets.
+
+https://github.com/user-attachments/assets/b483fd79-a0a2-4050-81ef-8b2b54d8047a
+
+#### Technical approach
+
+- Canvas-based noise animation
+- GPU-friendly rendering
+- No external dependencies
+- Runs independently of data updates
+
+This animation acts as a **living backdrop,** reinforcing the organic metaphor used throughout the application.
+
+---
+
+### Environment Layering: Rock & Coral Base
+
+To anchor the scene visually, a static rock layer and a coral base background were introduced.
+
+These elements:
+
+- Provide spatial grounding
+- Separate foreground data visuals from background motion
+- Improve depth perception
+
+The coral base later became the foundation for **workout coral plumes.**
+
+---
+
+### Overall Score Visualization
+
+A circular score indicator was added to prevent the user's **daily overall score.**
+
+<img height="200" alt="AffectViz9" src="https://github.com/user-attachments/assets/84714799-3d41-46b2-af92-f6db79939472" />
+
+#### Characteristics
+
+- SVG-based ring
+- Direct percentage mapping (0-100)
+- No smoothing or interpolation
+- Immediate feedback on daily performance
+
+This component serves as a numerical anchor, balancing the more coral metaphors.
+
+---
+
+### Coral-Based Data Visualizations
+
+To represent long-term behavioral patterns, AffectViz uses **coral growth metaphors.** Each coral type corresponds to a specific physiological domain.
+
+#### Design principles
+
+- Corals only grow, never decay
+- Visual state is always derivable from raw data
+- No hidden averages or smoothing
+- Each coral has a fixed number of discrete states
+
+---
+
+#### Movement Coral (Steps)
+
+- Base on **weekly step accumulation**
+- Target: 7x10.000 steps
+- 14 discrete PNG growth states
+- Growth is linear and capped at 100%
+
+```text
+growth = totalWeeklySteps / 70000
+state = floor(growth × 14)
+```
+
+---
+
+#### Sleep Coral (Sleep Score)
+
+- Based on **daily sleep score**
+- Each day contributes up to **14,29%**
+- Total growth capped at 100%
+- Zero sleep constibutes zero growth
+
+```text
+dailyContribution = (sleepScore / 100) × 14.29
+weeklyGrowth = sum(dailyContributions)
+```
+
+This prevents decay and ensures that partial recovery still matters.
+
+---
+
+#### Workout Coral (Daily Goal Completion)
+
+The workout coral consists of **7 independent coral plumes**, each representing one day of the week.
+
+- Goal: > 60 minutes of workout per day
+- Workout type doesn't matter
+- Binary outcome per day (visible/invisible)
+
+This allows users to **visually read consistency,** not intensity.
+
+---
+
 ### Data Integration Best Practices
 
 - Store tokens securely and encrypted
