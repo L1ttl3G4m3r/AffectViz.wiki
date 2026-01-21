@@ -14,6 +14,10 @@
   ![tech](https://img.shields.io/badge/Tech-Orange?style=for-the-badge&logo=git)  
   Implementation details, tech stack, and developer guides.
 
+- ** [Coding standards](Coding_Standards)**  
+  ![Coding](https://img.shields.io/badge/Coding-Red?style=for-the-badge&logo=visualstudiocode)  
+  Implementation of Coding standards.
+
 - ** [Usage & Prototypes](Usage_and_Prototypes)**  
   ![usage](https://img.shields.io/badge/Usage-Green?style=for-the-badge&logo=visualstudiocode)  
   Guides for using prototypes on desktop and mobile.
