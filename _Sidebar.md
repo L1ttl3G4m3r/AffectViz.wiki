@@ -18,10 +18,6 @@
   ![usage](https://img.shields.io/badge/Usage-Green?style=for-the-badge&logo=visualstudiocode)  
   Guides for using prototypes on desktop and mobile.
 
-- ** [Roadmap & Future Plans](Roadmap_and_Future_Plans)**  
-  ![roadmap](https://img.shields.io/badge/Roadmap-Purple?style=for-the-badge&logo=road)  
-  Upcoming features, visualization ideas, and project vision.
-
 - ** [Contributing](Contributing)**  
   ![contribute](https://img.shields.io/badge/Contributing-Red?style=for-the-badge&logo=github)  
   How to contribute, report issues, and enhance AffectViz.
