@@ -37,8 +37,6 @@ Use your polar account to login
 
 after login, you should be redirected into the main application interface.
 
----
-
 ### 3) Navigate the App
 
 Once inside, you can explore:
