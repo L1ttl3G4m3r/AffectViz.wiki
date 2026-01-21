@@ -26,6 +26,10 @@ The wiki is organized to help you navigate every aspect of AffectViz:
   ![tech](https://img.shields.io/badge/Tech-Orange?style=for-the-badge&logo=git)  
   Find implementation details, tech stack info, and guides for developers building or contributing to AffectViz.  
 
+- ** Coding standards**  
+  ![coding](https://img.shields.io/badge/Coding-Red?style=for-the-badge&logo=visualstudiocode)  
+  Implementation of coding standards.  
+
 - ** Usage & Prototypes**  
   ![usage](https://img.shields.io/badge/Usage-Green?style=for-the-badge&logo=visualstudiocode)  
   Step-by-step guides on using the high-fidelity prototype, including mobile and desktop dashboards.  
