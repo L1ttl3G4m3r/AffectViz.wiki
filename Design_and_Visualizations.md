@@ -19,7 +19,7 @@ The Figma file contains:
 All designs are available in the following Figma file:
 
 **Figma Design File:**  
-[View the design in Figma](PUT_FIGMA_LINK_HERE)
+[View the design in Figma](https://www.figma.com/design/6gT7NzSWlXIKIVJCITQG97/Coral-reef?node-id=177-65&t=c8EUoJjyPC0Ib8mV-1)
 
 > Access to the Figma file may require appropriate permissions.
 
