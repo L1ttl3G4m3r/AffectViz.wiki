@@ -1,4 +1,4 @@
-# Project Overview — AffectViz
+# Project Overview: AffectViz
 
 ## Introduction
 
@@ -74,7 +74,7 @@ The design must clearly demonstrate how the visualization encourages self-reflec
 
 ## Summary
 
-AffectViz is an intuitive and motivating data visualization tool designed to make complex health data — including sleep, activity, and mood — understandable for people with a high workload. The tool translates raw data into a clear and concise narrative that delivers insight at a glance.
+AffectViz is an intuitive and motivating data visualization tool designed to make complex health data: including sleep, activity, and mood — understandable for people with a high workload. The tool translates raw data into a clear and concise narrative that delivers insight at a glance.
 
 Through an emotional and accessible visualization metaphor, AffectViz helps users recognize connections between behavior, stress, and recovery. The ultimate goal is to stimulate self-reflection and sustainable behavioral change, enabling users to make better lifestyle choices.
 
