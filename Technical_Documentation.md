@@ -341,14 +341,6 @@ Authorization: Bearer ACCESS_TOKEN
 
 ---
 
-## Visual & Intergation Design Evolution
-
-This section documents the progressive development of the AffectViz user interface, from early data integration decisions to the final coral-based visualization system.
-
-The goal throughout this process was to ensure that **physiological data remains accurate, interpretable and visually meaningful,** while respecting technical constraints of web platforms.
-
----
-
 ### Nightly Recharge & Sleep Data Integration
 
 Before any visual design work began, the system focused on **correctly integrating Polar's Nightly Recharge and sleep datasets,** as these form the foundation for recovery-based insights.
@@ -459,6 +451,8 @@ A circular score indicator was added to prevent the user's **daily overall score
 
 This component serves as a numerical anchor, balancing the more coral metaphors.
 
+
+
 ---
 
 ### Coral-Based Data Visualizations
@@ -513,6 +507,241 @@ The workout coral consists of **7 independent coral plumes**, each representing 
 - Binary outcome per day (visible/invisible)
 
 This allows users to **visually read consistency,** not intensity.
+
+<img height="200" alt="AffectViz10" src="https://github.com/user-attachments/assets/bab501e5-2b02-4767-9826-79247d53b526" />
+
+---
+
+### Overall Score Redesign (1 Ring → 2 Rings)
+
+The original overall score design was based on a **single circular ring** representing a total score.
+
+This was redesigned into **two separate rings**, each reflecting an individual metric:
+
+| Ring | Metric | Meaning |
+|------|--------|---------|
+| Inner ring | Sleep score | Recovery / rest quality |
+| Outer ring | Cardio load | Activity load balance |
+
+#### Why 2 rings is better
+- It makes the overall score **more explainable**
+- The user can see *why* their overall score is high/low instead of guessing
+- It supports a more meaningful comparison between recovery and activity
+
+#### Color theory reasoning
+Distinct colors were chosen to visually separate the rings while staying within the underwater theme:
+
+- **Lavender (sleep)** → calm, softness, night association  
+- **Peach/orange (cardio load)** → warmth, energy, activity association
+
+These colors were selected to:
+- reduce confusion between metrics
+- maintain contrast against the ocean background
+- create an intuitive emotional link (calm sleep vs active movement)
+
+<img height="200" alt="AffectViz11" src="https://github.com/user-attachments/assets/9f58b762-2fb0-45d7-850b-2f79679954d7" />
+
+---
+
+### Coral Detail Pages (Movement / Sleep / Workout)
+
+Each coral gained its own detail page, implemented as an overlay screen with:
+- explanation text
+- daily stats summary
+- charts (where available)
+
+#### Tier-based text system (Low / Medium / High)
+Each coral detail page supports **3 tier states** based on the growth percentage:
+
+| Tier | Percentage range | Purpose |
+|------|------------------|---------|
+| Low | lower growth | encourage improvement |
+| Medium | average growth | reinforce consistency |
+| High | strong growth | reward and celebrate |
+
+This was implemented with a shared pattern:
+
+```text
+growth (0..1) → growth * 100 → scoreTier() → "low" / "medium" / "high"
+```
+
+The tier then controls which explanation text appears via the config structure:
+```js
+config.tiers[tier].text
+```
+
+This ensures that the app communicates feedback in a human way, rather than only through numbers.
+
+<img height="200" alt="AffectViz12" src="https://github.com/user-attachments/assets/66e9ee63-1e75-4b21-9a09-9f10710eaa12" />
+<img height="200" alt="AffectViz13" src="https://github.com/user-attachments/assets/02de4220-7717-4f23-84c7-531100e546c4" />
+<img height="200" alt="AffectViz14" src="https://github.com/user-attachments/assets/b0f44813-1629-4269-a55e-4e05c2f81995" />
+
+---
+
+### Sea Life Reward System (Fish + Turtle)
+
+To increase engagement and reinforce habits, the dashboard introduces sea life that appears based on user progress.
+
+There are **4 sea life types**, each representing a healthy habit domain.
+
+**Sea Life table**
+
+| State (y) / Fish (X) | Step Fish | Workout Fish | Sleep fish | Turtle |
+|------|---------|---------|---------|---------|
+| Easy | 10k steps | 1 workout done | 7 hours or more | All fish together |
+| Medium | 25k steps | 3 workouts done |  |  |
+| Hard | 55k steps |  |  |  |
+
+**Motion design reasoning (why speed differs)**
+
+The fish are not all animated the same way on purpose:
+- **Step fish** move at a moderate speed → represents steady daily movement
+- **Workout fish** move slightly faster/lower → represents the active training energy
+- **Sleep fish** move slower and higher → represents calm + restful behavior
+- **Turtle** is slow, smooth and "special" → reward for balance and completion
+
+This creates a visual hierarchy:
+- calm habits feel calm
+- intense habits feel energetic
+balance rewards appear rare
+
+https://github.com/user-attachments/assets/6f0fbb6e-86e0-43c6-ac13-3d0046be574f
+
+---
+
+### Sea Life Detail Page (Meaning per Fish)
+
+A seperate detail overlay was added to explain what each sea life rewards represents.
+
+This page supports:
+- Clear descriptions for each fish
+- progress counters (e.g. `2/3`)
+- the turtle as a "bonus reward" condition
+
+Example explanations included:
+- Step fish → earned through step progress
+- Strength fish → earned through workout sessions
+- Sleep fish → earned through good sleep
+- Turtle → earned when all habits are combined
+
+This makes rewards **transparent**, preventing gamification from becoming unclear.
+
+<img height="200" alt="AffectViz15" src="https://github.com/user-attachments/assets/756ea359-eeed-410c-a0d0-0ef02721c1ae" />
+
+---
+
+### Graph Integration in Coral Detail Pages
+
+To strengthen interpretability, graphs were added to the coral overlays.
+
+**Movement graph (steps by day)**
+
+A D3 bar chart was implemented to show:
+- steps per weekday
+- today highlighted
+- grid lines + axix labels
+
+This supports:
+- short-term reflection
+- daily comparison
+- recognition of trends over the week
+
+**Sleep graph (donut chart)**
+
+A D3 donut chart was implemented showing sleep stages:
+- Deep
+- REM
+- Light
+- Awake
+
+This supports:
+- sleep quality insight
+- quick stage breakdown without reading raw numbers
+
+Graph logic follows best practices:
+- D3 is lazy-loaded only when opened
+- chart renders once to avoid duplicate DOM nodes
+
+<img height="200" alt="AffectViz16" src="https://github.com/user-attachments/assets/74671ba8-a68f-492f-b631-1afd916fa9c9" />
+<img height="200" alt="AffectViz17" src="https://github.com/user-attachments/assets/0e50b7b9-bb9c-4ca3-957a-e62b7c272e41" />
+
+---
+
+### Settings Page Implementation
+
+A settings screen was added with:
+- personal information (birthday, gender, weight, height)
+- logout button
+
+The settings page supports basic user context and makes account controls accessible.
+
+Implementation details:
+- user data loaded via `/api/polar-user`
+- loading + error states included
+
+<img height="200" alt="AffectViz18" src="https://github.com/user-attachments/assets/e2329bf0-87ae-4af8-9f42-57df1f81fd76" />
+
+---
+
+### History Page (Weekly Coral compositions)
+
+A history page was aaded to show up to **4 weeks** of coral growth compositions.
+
+Key design ideas:
+- each week is visualized using a "reef snapshot"
+- the coral icons represent the state for that week
+
+Implementation features:
+- leads `/api/history?week=1..4`
+- shows movement + sleep coral states (PNG state mapping)
+- shows workout coral + plume visibility
+
+This page supports long-term reflection and weekly comparison.
+
+**History detail page (future attention)**
+
+A monthly detail overlay exists but requires future improvements, such as:
+- deeper explanations per week
+- richer comparisons across weeks
+- more meaningful "monthly recap" logic based on real trends
+
+This work was intentionally pasued due to time constraints.
+
+<img height="200" alt="AffectViz19" src="https://github.com/user-attachments/assets/df4c3edc-5cef-4ad7-9ed0-c9bae753775d" />
+<img height="200" alt="AffectViz20" src="https://github.com/user-attachments/assets/dabf2d03-d140-4f9e-9991-739c51207864" />
+<img height="200" alt="AffectViz21" src="https://github.com/user-attachments/assets/8cd2151e-8580-460a-a309-37f9b8ff2040" />
+
+---
+
+### Overall Score Detail Page
+
+An overall score detail overlay was added to explain:
+- what each ring represents
+- why the two rings are seperate
+- what the precentages mean in behavior terms
+
+This improves transparency and keeps the score system trustworthy.
+
+<img height="200" alt="AffectViz22" src="https://github.com/user-attachments/assets/5d849c14-5372-4550-b12f-65c76ca42d8a" />
+
+---
+
+### Final Refactor: Semantic Code Cleanup + Repo Finalization
+
+After the functional app was completed, the entire codebase was refactored to improve maintainability:
+- CSS was deduplicated and centralized into `app.css`
+- repeated code was extracted into helper functions
+- markup was rewritten with semantic HTML:
+  - `<main>`, `<header>`, `<nav>`, `<section>`, `<article>`, `<aside>`
+- overlays were standardized
+- comments were added for clarity
+- the GitHub repository was cleaned and finalized
+
+This final cleanup ensures:
+- consistent code style
+- fewer layout bugs
+- easier onboarding for future developers
+- easier continuation of unfinished parts (history details)
 
 ---
 
